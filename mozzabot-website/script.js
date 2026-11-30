@@ -17,6 +17,7 @@ if (intro && !prefersReducedMotion) {
 }
 
 const showcase = document.querySelector(".showcase-viewport");
+const showcaseStage = document.querySelector(".showcase-stage");
 const slides = Array.from(document.querySelectorAll(".showcase-slide"));
 const pagination = Array.from(document.querySelectorAll(".carousel-dot"));
 const slideStatus = document.querySelector(".carousel-status");
@@ -74,4 +75,13 @@ if (showcase && slides.length && pagination.length === slides.length && slideSta
             scrollFrame = 0;
         });
     }, { passive: true });
+
+    if (!prefersReducedMotion && showcaseStage) {
+        window.setInterval(() => {
+            if (document.hidden || showcaseStage.matches(":hover") || showcaseStage.contains(document.activeElement)) {
+                return;
+            }
+            goToSlide(activeSlide + 1);
+        }, 5000);
+    }
 }
