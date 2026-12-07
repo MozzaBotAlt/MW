@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mozzabot.vercel.app
+Sitemap: https://mozzabot.vercel.app/sitemap.xml

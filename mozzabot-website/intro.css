@@ -9,7 +9,9 @@ body {
 }
 
 body {
-    background: #080b12;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(48, 101, 190, 0.18), transparent 34rem),
+        #080f1d;
     color: #f2f5ff;
     font-family: "Segoe UI", Arial, sans-serif;
 }
@@ -34,8 +36,9 @@ body {
     width: 52px;
     height: 52px;
     place-items: center;
-    border: 1px solid #c8ff6d;
-    color: #c8ff6d;
+    border: 1px solid #8db4ff;
+    box-shadow: 0 0 28px rgba(104, 158, 255, 0.12);
+    color: #8db4ff;
     font-size: 25px;
     font-weight: 700;
     transform: skew(-8deg);
