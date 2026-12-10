@@ -10,8 +10,9 @@ We are **MozzaBot** — an independent team building practical digital experienc
 - **[Ain Faraid Calculation System](https://afcs-emaz.vercel.app)** — private, precise Islamic inheritance calculations.
 - **[InfoSite MRSM](https://infositemrsm.vercel.app)** — school updates, calendars, prayer times, and useful links.
 - **[Mosque InfoSite](https://mosqueinfosite.vercel.app)** — mosque announcements, prayer times, and community information.
-- **[GAPIM](https://gapim.onrender.com)** — another project from the MozzaBot team.
 
 ## Get in touch
 
-Have a question, idea, or collaboration in mind? [Contact MozzaBot](https://contact-mozzabot.vercel.app).
+Have a question, idea, or collaboration in mind? 
+
+[Contact MozzaBot](https://contact-mozzabot.vercel.app).
