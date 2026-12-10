@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title description">
+  <title id="title">MozzaBot studio update</title>
+  <desc id="description">Abstract blue shapes on a dark background.</desc>
+  <defs>
+    <radialGradient id="glow" cx="70%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#234b82"/>
+      <stop offset="1" stop-color="#080f1d"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#8db4ff" stroke-opacity=".09"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#glow)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <circle cx="850" cy="370" r="180" fill="none" stroke="#69d7f5" stroke-opacity=".55"/>
+  <circle cx="850" cy="370" r="125" fill="none" stroke="#8db4ff" stroke-opacity=".65"/>
+  <path d="M835 275h30v190h-30z" fill="#8db4ff" opacity=".8"/>
+  <path d="M770 355h160v30H770z" fill="#8db4ff" opacity=".8"/>
+  <text x="72" y="690" fill="#f2f5ff" font-family="Arial, sans-serif" font-size="32" letter-spacing="8">MOZZABOT STUDIO</text>
+</svg>

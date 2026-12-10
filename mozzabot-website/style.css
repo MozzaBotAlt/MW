@@ -611,6 +611,16 @@ h1 span,
     gap: 18px;
 }
 
+.social-status {
+    margin: -10px 0 16px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.social-status[hidden] {
+    display: none;
+}
+
 .social-card {
     position: relative;
     aspect-ratio: 1;
