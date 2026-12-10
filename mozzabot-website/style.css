@@ -56,12 +56,12 @@ button {
 }
 
 .wordmark-mark {
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    font-weight: 700;
-    transform: skew(-8deg);
+    display: block;
+    width: 29px;
+    height: 29px;
+    flex: 0 0 29px;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .site-header {
@@ -86,9 +86,7 @@ button {
 }
 
 .wordmark-mark {
-    width: 29px;
-    height: 29px;
-    font-size: 15px;
+    flex: 0 0 29px;
 }
 
 .wordmark-period,

@@ -20,16 +20,31 @@
     <meta name="twitter:title" content="MozzaBot | Digital Studio for Websites & Software">
     <meta name="twitter:description" content="An independent digital studio building useful websites, software, and digital products for learning and communities.">
     <meta name="twitter:image" content="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=85">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favico.ico" sizes="any">
+    <link rel="icon" href="/favico.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/favico.png">
     <link rel="canonical" href="https://mozzabot.vercel.app/">
     <link rel="stylesheet" href="style.css">
     <script>
-        try {
-            if (!sessionStorage.getItem("mozzabot-intro-seen")) {
-                window.location.replace("intro.html");
+        const introUrl = new URL(window.location.href);
+        const introCompleted = introUrl.searchParams.get("intro") === "complete";
+
+        if (introCompleted) {
+            try {
+                sessionStorage.setItem("mozzabot-intro-seen", "true");
+                introUrl.searchParams.delete("intro");
+                window.history.replaceState(null, "", `${introUrl.pathname}${introUrl.search}${introUrl.hash}`);
+            } catch (error) {
+                // Keep the completion marker in the URL when session storage is unavailable.
             }
-        } catch (error) {
-            window.location.replace("intro.html");
+        } else {
+            try {
+                if (!sessionStorage.getItem("mozzabot-intro-seen")) {
+                    window.location.replace("/intro.html");
+                }
+            } catch (error) {
+                window.location.replace("/intro.html");
+            }
         }
     </script>
     <script type="application/ld+json">
@@ -62,7 +77,7 @@
 <body>
     <header class="site-header">
         <a class="wordmark" href="#home" aria-label="MozzaBot home">
-            <span class="wordmark-mark" aria-hidden="true">M</span>
+            <img class="wordmark-mark" src="/favico.png" alt="">
             <span>MozzaBot<span class="wordmark-period">.</span></span>
         </a>
         <nav class="site-nav" aria-label="Main navigation">
@@ -234,7 +249,7 @@
         <div class="footer-main page-width">
             <div class="footer-brand">
                 <a class="wordmark" href="#home" aria-label="MozzaBot home">
-                    <span class="wordmark-mark" aria-hidden="true">M</span>
+                    <img class="wordmark-mark" src="/favico.png" alt="">
                     <span>MozzaBot<span class="wordmark-period">.</span></span>
                 </a>
                 <p>Thoughtful digital products for learning, communities, and everyday life.</p>

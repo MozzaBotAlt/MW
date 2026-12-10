@@ -32,16 +32,12 @@ body {
 }
 
 .brand-mark {
-    display: grid;
+    display: block;
     width: 52px;
     height: 52px;
-    place-items: center;
-    border: 1px solid #8db4ff;
+    border-radius: 50%;
+    object-fit: cover;
     box-shadow: 0 0 28px rgba(104, 158, 255, 0.12);
-    color: #8db4ff;
-    font-size: 25px;
-    font-weight: 700;
-    transform: skew(-8deg);
 }
 
 .brand-name {

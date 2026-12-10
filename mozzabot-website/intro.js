@@ -2,23 +2,33 @@ const intro = document.querySelector(".intro");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (intro) {
-    if (prefersReducedMotion) {
+    let redirected = false;
+    let fallbackTimer;
+
+    const redirectToHome = () => {
+        if (redirected) {
+            return;
+        }
+
+        redirected = true;
+        window.clearTimeout(fallbackTimer);
         try {
             sessionStorage.setItem("mozzabot-intro-seen", "true");
         } catch (error) {
-            // The destination should still load if storage is unavailable.
+            // The completion marker in the destination URL handles unavailable storage.
         }
-        window.location.replace("index.html");
+
+        window.location.replace("/?intro=complete");
+    };
+
+    if (prefersReducedMotion) {
+        redirectToHome();
     } else {
         intro.addEventListener("animationend", (event) => {
             if (event.target === intro && event.animationName === "intro-exit") {
-                try {
-                    sessionStorage.setItem("mozzabot-intro-seen", "true");
-                } catch (error) {
-                    // The destination should still load if storage is unavailable.
-                }
-                window.location.replace("index.html");
+                redirectToHome();
             }
-        }, { once: true });
+        });
+        fallbackTimer = window.setTimeout(redirectToHome, 2500);
     }
 }
