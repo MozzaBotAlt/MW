@@ -9,6 +9,9 @@
     <meta name="theme-color" content="#080f1d">
     <meta name="description" content="MozzaBot is an independent digital studio designing and building useful websites, software, and digital products for learning and communities.">
     <meta property="og:type" content="website">
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MozzaBot" />
     <meta property="og:site_name" content="MozzaBot">
     <meta property="og:title" content="MozzaBot | Digital Studio for Websites & Software">
     <meta property="og:description" content="An independent digital studio building useful websites, software, and digital products for learning and communities.">
@@ -20,11 +23,15 @@
     <meta name="twitter:title" content="MozzaBot | Digital Studio for Websites & Software">
     <meta name="twitter:description" content="An independent digital studio building useful websites, software, and digital products for learning and communities.">
     <meta name="twitter:image" content="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=85">
-    <link rel="icon" href="/favico.ico" sizes="any">
-    <link rel="icon" href="/favico.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/favico.png">
+    <link rel="icon" href="/icons/favico.ico" sizes="any">
+    <link rel="icon" href="/icons/favico.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icons/favico.png">
     <link rel="canonical" href="https://mozzabot.vercel.app/">
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="/manifest.json">
     <script>
         const introUrl = new URL(window.location.href);
         const introCompleted = introUrl.searchParams.get("intro") === "complete";
@@ -269,6 +276,30 @@
 
         <!-- Footer -->
         <div class="footer-bottom page-width">
+            <button id="install-btn" hidden>Install MozzaBot</button>
+
+<script>
+  let deferredPrompt;
+  const installBtn = document.getElementById('install-btn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.hidden = false;
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.hidden = true;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    installBtn.hidden = true;
+  });
+</script>
             <span>© 2026 MozzaBot · Made with purpose.</span>
             <a href="https://contact-mozzabot.vercel.app">Contact Us!</a>
             <a href="#home">Back to top</a>
