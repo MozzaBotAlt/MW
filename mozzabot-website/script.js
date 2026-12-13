@@ -17,6 +17,8 @@ if (
 ) {
   let activeSlide = 0;
   let scrollFrame = 0;
+  let programmaticSlide = null;
+  let scrollEndTimer = 0;
 
   const setActiveSlide = (index) => {
     activeSlide = index;
@@ -28,11 +30,30 @@ if (
 
   const goToSlide = (index) => {
     const nextIndex = (index + slides.length) % slides.length;
+    programmaticSlide = nextIndex;
     showcase.scrollTo({
       left: slides[nextIndex].offsetLeft,
       behavior: prefersReducedMotion ? "auto" : "smooth",
     });
     setActiveSlide(nextIndex);
+    if (Math.abs(showcase.scrollLeft - slides[nextIndex].offsetLeft) < 1) {
+      programmaticSlide = null;
+    }
+  };
+
+  const updateSlideFromScroll = () => {
+    const nearestIndex = slides.reduce((nearest, slide, index) => {
+      const currentDistance = Math.abs(
+        slide.offsetLeft - showcase.scrollLeft,
+      );
+      const nearestDistance = Math.abs(
+        slides[nearest].offsetLeft - showcase.scrollLeft,
+      );
+      return currentDistance < nearestDistance ? index : nearest;
+    }, 0);
+    programmaticSlide = null;
+    window.clearTimeout(scrollEndTimer);
+    setActiveSlide(nearestIndex);
   };
 
   carouselButtons.forEach((button) => {
@@ -59,17 +80,13 @@ if (
         window.cancelAnimationFrame(scrollFrame);
       }
       scrollFrame = window.requestAnimationFrame(() => {
-        const nearestIndex = slides.reduce((nearest, slide, index) => {
-          const currentDistance = Math.abs(
-            slide.offsetLeft - showcase.scrollLeft,
-          );
-          const nearestDistance = Math.abs(
-            slides[nearest].offsetLeft - showcase.scrollLeft,
-          );
-          return currentDistance < nearestDistance ? index : nearest;
-        }, 0);
-        setActiveSlide(nearestIndex);
         scrollFrame = 0;
+        if (programmaticSlide !== null) {
+          window.clearTimeout(scrollEndTimer);
+          scrollEndTimer = window.setTimeout(updateSlideFromScroll, 200);
+          return;
+        }
+        updateSlideFromScroll();
       });
     },
     { passive: true },
@@ -92,6 +109,9 @@ if (
 const socialGrid = document.querySelector(".social-grid");
 const socialStatus = document.querySelector("#social-status");
 const socialPostsApi = "https://gapim.onrender.com/api/social-posts";
+const isLocalPreview =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1";
 const socialImageFallback = "/social-fallback.svg";
 const fallbackSocialPosts = [
   {
@@ -211,72 +231,74 @@ if (socialGrid) {
     })),
   );
 
-  const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 15000);
+  if (isLocalPreview) {
+    if (socialStatus) {
+      socialStatus.textContent = "Showing saved links in the local preview.";
+    }
+  } else {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
 
-  fetch(socialPostsApi, {
-    headers: { Accept: "application/json" },
-    signal: controller.signal,
-  })
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`GAPIM returned HTTP ${response.status}.`);
-      }
-      return response.json();
+    fetch(socialPostsApi, {
+      headers: { Accept: "application/json" },
+      signal: controller.signal,
     })
-    .then((posts) => {
-      if (!Array.isArray(posts)) {
-        throw new Error("GAPIM returned an invalid social-posts response.");
-      }
-      renderSocialPosts(posts);
-      if (socialStatus) {
-        socialStatus.hidden = true;
-      }
-    })
-    .catch((error) => {
-      console.error(
-        "Could not load live MozzaBot social posts; showing fallback links.",
-        error,
-      );
-      if (socialStatus) {
-        socialStatus.textContent =
-          "Live studio posts are temporarily unavailable. Showing saved links.";
-      }
-    })
-    .finally(() => window.clearTimeout(timeout));
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`GAPIM returned HTTP ${response.status}.`);
+        }
+        return response.json();
+      })
+      .then((posts) => {
+        if (!Array.isArray(posts)) {
+          throw new Error("GAPIM returned an invalid social-posts response.");
+        }
+        renderSocialPosts(posts);
+        if (socialStatus) {
+          socialStatus.hidden = true;
+        }
+      })
+      .catch((error) => {
+        console.error(
+          "Could not load live MozzaBot social posts; showing fallback links.",
+          error,
+        );
+        if (socialStatus) {
+          socialStatus.textContent =
+            "Live studio posts are temporarily unavailable. Showing saved links.";
+        }
+      })
+      .finally(() => window.clearTimeout(timeout));
+  }
 }
 
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker
-      .register("/sw.js")
-      .catch((err) =>
-        console.error("Service Worker registration failed:", err),
-      );
-  });
+  window.addEventListener(
+    "load",
+    () => {
+      navigator.serviceWorker
+        .register("/sw.js", { scope: "/" })
+        .then((registration) => {
+          registration.addEventListener("updatefound", () => {
+            const installingWorker = registration.installing;
+            if (!installingWorker) {
+              return;
+            }
+
+            installingWorker.addEventListener("statechange", () => {
+              if (
+                installingWorker.state === "installed" &&
+                navigator.serviceWorker.controller
+              ) {
+                window.location.reload();
+              }
+            });
+          });
+        })
+        .catch((error) =>
+          console.error("Service Worker registration failed:", error),
+        );
+    },
+    { once: true },
+  );
 }
-
-window.addEventListener("offline", () => {
-  document.body.dataset.status = "offline";
-  // Show a small "You are offline — viewing cached version" banner
-});
-
-window.addEventListener("online", () => {
-  delete document.body.dataset.status;
-  // Hide banner or refresh dynamic data
-});
-
-navigator.serviceWorker.register("/sw.js").then((reg) => {
-  reg.addEventListener("updatefound", () => {
-    const newWorker = reg.installing;
-    newWorker.addEventListener("statechange", () => {
-      if (
-        newWorker.state === "installed" &&
-        navigator.serviceWorker.controller
-      ) {
-        // Show a toast: "Update available — click to reload"
-        window.location.reload();
-      }
-    });
-  });
-});

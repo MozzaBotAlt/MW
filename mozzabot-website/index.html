@@ -25,7 +25,9 @@
     <meta name="twitter:image" content="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=85">
     <link rel="icon" href="/icons/favico.ico" sizes="any">
     <link rel="icon" href="/icons/favico.svg" type="image/svg+xml">
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/icons/favico.png">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" sizes="192x192">
     <link rel="canonical" href="https://mozzabot.vercel.app/">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,7 +86,7 @@
 <body>
     <header class="site-header">
         <a class="wordmark" href="#home" aria-label="MozzaBot home">
-            <img class="wordmark-mark" src="/favico.png" alt="">
+            <img class="wordmark-mark" src="/icons/favico.png" alt="">
             <span>MozzaBot<span class="wordmark-period">.</span></span>
         </a>
         <nav class="site-nav" aria-label="Main navigation">
@@ -112,7 +114,7 @@
                 <div class="orbit orbit-one"></div>
                 <div class="orbit orbit-two"></div>
                 <span class="art-label art-label-top">IDEAS IN MOTION</span>
-                <span class="art-label art-label-bottom">BUILT WITH PURPOSE · 2023</span>
+                <span class="art-label art-label-bottom">BUILT WITH PURPOSE · 2026</span>
             </div>
             <a class="scroll-cue" href="#projects"><span></span> Scroll to explore</a>
         </section>
@@ -244,7 +246,7 @@
         <div class="footer-main page-width">
             <div class="footer-brand">
                 <a class="wordmark" href="#home" aria-label="MozzaBot home">
-                    <img class="wordmark-mark" src="/favico.png" alt="">
+                    <img class="wordmark-mark" src="/icons/favico.png" alt="">
                     <span>MozzaBot<span class="wordmark-period">.</span></span>
                 </a>
                 <p>Thoughtful digital products for learning, communities, and everyday life.</p>
@@ -266,9 +268,13 @@
             </div>
         </div>
 
-        <!-- Google Analytics -->
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MJS9LG7L"></script>
         <script>
+            if (window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1") {
+                const tagManager = document.createElement("script");
+                tagManager.async = true;
+                tagManager.src = "https://www.googletagmanager.com/gtm.js?id=GTM-MJS9LG7L";
+                document.head.append(tagManager);
+            }
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());

@@ -28,7 +28,7 @@ body {
         radial-gradient(ellipse at 12% 48%, rgba(23, 67, 130, 0.08), transparent 32rem),
         var(--background);
     color: var(--ink);
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
 }
@@ -985,13 +985,24 @@ h1 span,
 }
 
 @media (max-width: 380px) {
+    .wordmark {
+        gap: 7px;
+        font-size: 14px;
+    }
+
+    .wordmark-mark {
+        width: 25px;
+        height: 25px;
+        flex-basis: 25px;
+    }
+
     .site-nav {
-        gap: 8px;
-        font-size: 10px;
+        gap: 6px;
+        font-size: 9px;
     }
 
     .site-nav .nav-contact {
-        padding: 7px;
+        padding: 5px;
     }
 
     .nav-contact span {

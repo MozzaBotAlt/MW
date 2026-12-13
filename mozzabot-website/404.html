@@ -231,7 +231,7 @@
         <div><span class="line-num">01</span><span class="comment">// Connection & Route Telemetry</span></div>
         <div><span class="line-num">02</span>{</div>
         <div><span class="line-num">03</span>  <span class="key">"status_code"</span>: <span class="warn">"404_NO_CONTENT"</span>,</div>
-        <div><span class="line-num">04</span>  <span class="key">"client_ip"</span>: <span class="str" id="clientIp">"resolving_ip..."</span>,</div>
+        <div><span class="line-num">04</span>  <span class="key">"client_ip"</span>: <span class="str">"NOT_COLLECTED"</span>,</div>
         <div><span class="line-num">05</span>  <span class="key">"host"</span>: <span class="str" id="hostName">"localhost"</span>,</div>
         <div><span class="line-num">06</span>  <span class="key">"next_step"</span>: <span class="warn">"CONTACT_REPRESENTATIVE_REQUIRED"</span></div>
         <div><span class="line-num">07</span>}<span class="cursor"></span></div>
@@ -250,28 +250,15 @@
 
   <script>
     const CONFIG = {
-      contactPageUrl: "https://contact-mozzabot.vercel.app", // <-- Replace with your actual contact page URL
-      passSourceSite: true                           // <-- Appends ?source_site=... to the contact URL
+      contactPageUrl: "https://contact-mozzabot.vercel.app",
+      passSourceSite: true
     };
 
     const host = window.location.host || "local-preview";
 
-    // Populate terminal fields
     document.getElementById("termPath").textContent = window.location.pathname || "/";
     document.getElementById("hostName").textContent = `"${host}"`;
 
-    // Fetch visitor public IP address
-    const clientIpEl = document.getElementById("clientIp");
-    fetch("https://api.ipify.org?format=json")
-      .then((res) => res.json())
-      .then((data) => {
-        clientIpEl.textContent = `"${data.ip}"`;
-      })
-      .catch(() => {
-        clientIpEl.textContent = `"UNAVAILABLE (CLIENT_MASKED)"`;
-      });
-
-    // Redirect to contact website
     document.getElementById("contactBtn").addEventListener("click", () => {
       let destination = CONFIG.contactPageUrl;
       if (CONFIG.passSourceSite) {
